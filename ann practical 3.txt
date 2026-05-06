@@ -1,0 +1,36 @@
+import numpy as np
+vigilance = 0.6
+num_features = 4
+max_clusters = 10
+inputs = np.array([
+[1, 1, 0, 0],
+[1, 0, 0, 0],
+[0, 0, 1, 1],
+[0, 0, 1, 0]
+])
+bottom_up = np.ones((max_clusters, num_features)) / (1 + num_features)
+top_down = np.ones((max_clusters, num_features))
+def match_function(input_vec, weight_vec):
+    return np.sum(np.minimum(input_vec, weight_vec)) / np.sum(input_vec)
+cluster_labels = -1 * np.ones(len(inputs))
+num_clusters = 0
+for i, input_vec in enumerate(inputs):
+    assigned = False
+
+
+    for j in range(num_clusters):
+        match = match_function(input_vec, top_down[j])
+        if match >= vigilance:
+            top_down[j] = np.minimum(input_vec, top_down[j])
+            bottom_up[j] = top_down[j] / (0.5 + np.sum(top_down[j]))
+            cluster_labels[i] = j
+            assigned = True
+            break
+    if not assigned:
+        top_down[num_clusters] = input_vec
+        bottom_up[num_clusters] = input_vec / (0.5 + np.sum(input_vec))
+        cluster_labels[i] = num_clusters
+        num_clusters += 1
+print("Input Patterns:\n", inputs)
+print("\nCluster Assignments:", cluster_labels)
+print("\nNumber of Clusters Formed:", num_clusters)

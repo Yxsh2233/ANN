@@ -1,0 +1,78 @@
+pr .1 i) sigmoid function
+import numpy as np
+import matplotlib.pyplot as plt
+def sigmoid(x):
+    return 1 / (1 + np.exp(-x))
+x = np.linspace(-10, 10, 100)
+y = sigmoid(x)
+plt.plot(x, y)
+plt.title("Sigmoid Function")
+plt.xlabel("x")
+plt.ylabel("sigmoid(x)")
+plt.grid()
+plt.show()
+
+ii)tanh function
+import numpy as np
+import matplotlib.pyplot as plt
+def tanh(x):
+    return np.tanh(x)
+x = np.linspace(-10, 10, 100)
+y = tanh(x)
+plt.plot(x, y)
+plt.title("Tanh Function")
+plt.xlabel("x")
+plt.ylabel("tanh(x)")
+plt.grid()
+plt.show()
+
+iii) SoftMax activation function
+import numpy as np
+import matplotlib.pyplot as plt
+# Softmax function
+def softmax(x):
+    exp_values = np.exp(x)
+    return exp_values / np.sum(exp_values)
+# Generate input range
+x = np.linspace(-5, 5, 100)
+# Apply softmax to each value (relative to others)
+y = []
+for i in x:
+    temp = np.array([i, 0])   # compare with a constant (0)
+    y.append(softmax(temp)[0])  # take probability of i
+# Plot graph
+plt.plot(x, y)
+plt.title("Softmax Activation Function")
+plt.xlabel("Input (x)")
+plt.ylabel("Probability")
+plt.grid()
+plt.show()
+
+iv) relu function
+import numpy as np
+import matplotlib.pyplot as plt
+def relu(x):
+    return np.maximum(0, x)
+x = np.linspace(-10, 10, 100)
+y = relu(x)
+plt.plot(x, y)
+plt.title("ReLU Function")
+plt.xlabel("x")
+plt.ylabel("relu(x)")
+plt.grid()
+plt.show()
+
+v)leaky relu function
+import numpy as np
+import matplotlib.pyplot as plt
+def leaky_relu(x, alpha=0.01):
+    return np.where(x > 0, x, alpha * x)
+x = np.linspace(-10, 10, 100)
+y = leaky_relu(x)
+plt.plot(x, y)
+plt.title("Leaky ReLU Function")
+plt.xlabel("x")
+plt.ylabel("leaky_relu(x)")
+plt.grid()
+plt.show()
+
